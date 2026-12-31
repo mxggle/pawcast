@@ -170,7 +170,7 @@ async fn decode_f32(
         }
         pending.extend_from_slice(&chunk[..read]);
         let complete = pending.len() / 4 * 4;
-        for bytes in pending[..complete].chunks_exact(4) {
+        for bytes in pending[..complete].as_chunks::<4>().0 {
             let value =
                 f32::from_le_bytes([bytes[0], bytes[1], bytes[2], bytes[3]]).clamp(-1.0, 1.0);
             samples.push((value * i16::MAX as f32).round() as i16);
