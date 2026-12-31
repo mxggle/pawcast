@@ -333,7 +333,7 @@ pub fn read_level(
     let mut min = Vec::with_capacity(level_meta.points);
     let mut max = Vec::with_capacity(level_meta.points);
     let mut rms = Vec::with_capacity(level_meta.points);
-    for point in bytes.chunks_exact(BYTES_PER_POINT) {
+    for point in bytes.as_chunks::<BYTES_PER_POINT>().0 {
         min.push(i16::from_le_bytes([point[0], point[1]]));
         max.push(i16::from_le_bytes([point[2], point[3]]));
         rms.push(u16::from_le_bytes([point[4], point[5]]));
